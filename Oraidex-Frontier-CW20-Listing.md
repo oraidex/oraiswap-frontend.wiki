@@ -94,7 +94,7 @@ export const oraichainNetwork: CustomChainInfo = {
       type: 'cw20',
       contractAddress: '<your-cw20-address>',
       bridgeTo: [],
-      coinDecimals: '<your-cw20-coin-decimals-here>',
+      coinDecimals: 6,
       Icon: <your-token-icon>
     },
   ]
