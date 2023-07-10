@@ -106,7 +106,7 @@ export const oraichainNetwork: CustomChainInfo = {
 ```js
 {
   asset_infos: [
-    { native_token: { denom: ORAI } },
+    { native_token: { denom: ORAI } }, // or your ibc native / cw20 token pair
     { token: { contract_addr: '<your-cw20-address>' } }
   ]
 },
