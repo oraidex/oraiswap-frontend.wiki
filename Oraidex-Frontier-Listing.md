@@ -91,10 +91,10 @@ export const oraichainNetwork: CustomChainInfo = {
       coinDenom: '<your-token-denom>',
       coinGeckoId: '<your-token-coingecko-id> (must match the coingecko id above)',
       coinMinimalDenom: '<your-minimal-coin-denom',
-      type: 'cw20',
-      contractAddress: '<your-cw20-address>',
-      bridgeTo: [],
-      coinDecimals: 6,
+      type: 'cw20', // if it is cw20
+      contractAddress: '<your-cw20-address>', // dont add this key-value pair if it is no t cw20
+      bridgeTo: [], // eg: ['Oraichain']
+      coinDecimals: 6, // your coin decimal
       Icon: <your-token-icon>
     },
   ]
@@ -104,10 +104,21 @@ export const oraichainNetwork: CustomChainInfo = {
 #### In the [pools.ts](https://github.com/oraichain/oraiswap-frontend/blob/main/src/config/pools.ts) file:
 
 ```js
+
+// cw20
 {
   asset_infos: [
     { native_token: { denom: ORAI } }, // or your ibc native / cw20 token pair
     { token: { contract_addr: '<your-cw20-address>' } }
+  ]
+},
+
+// native
+
+{
+  asset_infos: [
+    { native_token: { denom: ORAI } }, // or your ibc native / cw20 token pair
+    { native_token: { denom: '<your-ibc-denom>' } }
   ]
 },
 ```
